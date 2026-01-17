@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Dados - Web</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="initial_db.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Entrada de Dados (Web)</h1>
+        
+        <div class="form-group">
+            <label for="data-jogo">Data do Jogo (DD/MM/AAAA):</label>
+            <input type="text" id="data-jogo" placeholder="DD/MM/AAAA" style="text-align: center;">
+        </div>
+
+        <button class="btn btn-purple" id="btn-surpresinha">Gerar Jogo Completo (Surpresinha)</button>
+
+        <div id="numeros-container">
+            <!-- Os inputs e botões serão gerados aqui ou estruturados estaticamente -->
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(0)">🎲</button>
+            </div>
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(1)">🎲</button>
+            </div>
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(2)">🎲</button>
+            </div>
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(3)">🎲</button>
+            </div>
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(4)">🎲</button>
+            </div>
+            <div class="numero-row">
+                <input type="number" class="entry-numero" min="1" max="60">
+                <button class="btn-dice" onclick="gerarAleatorioIndividual(5)">🎲</button>
+            </div>
+        </div>
+
+        <button class="btn btn-green" id="btn-salvar">Salvar no Banco</button>
+        <button class="btn btn-blue" id="btn-ranking">Gerar Ranking</button>
+
+        <div id="chart-section" class="hidden">
+            <h2>Top 10 (Clique na barra para ver datas)</h2>
+            <div class="chart-wrapper">
+                <canvas id="rankingChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para exibir datas -->
+    <div id="modal-datas" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modal-title">Histórico</h3>
+            <div id="modal-body" class="modal-body-scroll"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
